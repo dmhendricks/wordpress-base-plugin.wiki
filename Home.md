@@ -1,5 +1,3 @@
-# Introduction
-
 Welcome to the wiki page for [wordpress-base-plugin](https://github.com/dmhendricks/wordpress-base-plugin).
 
 _I am adding to this as I can. More to come._
