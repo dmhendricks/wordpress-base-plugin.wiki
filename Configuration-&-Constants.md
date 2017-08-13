@@ -21,6 +21,8 @@ If you need a random string, visit the [salt](https://api.wordpress.org/secret-k
 
 This plugin loads many of its defaults & settings from [plugin.json](https://github.com/dmhendricks/wordpress-base-plugin/blob/master/plugin.json). You may change the settings as desired.
 
+You may put add additional settings that you wish to make available to your plugin.
+
 #### `prefix`
 
 Contains the plugin's prefix, used for `wp_options` and other field names.
