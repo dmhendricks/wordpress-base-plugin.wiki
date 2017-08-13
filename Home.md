@@ -1,6 +1,27 @@
 Welcome to the wiki page for [wordpress-base-plugin](https://github.com/dmhendricks/wordpress-base-plugin).
 
-_I am adding to this as I can. More to come._
+More documentation will be added as the plugin evolves.
+
+# Dependencies
+
+## Carbon Fields
+
+This plugin uses [Carbon Fields](https://github.com/htmlburger/carbon-fields) to handle custom fields and plugin settings. In order for it to work, you will either need to add it as a Composer dependency **_or_** install a compatible [Carbon Fields Loader](https://github.com/dmhendricks/carbon-fields-loader) plugin.
+
+### Loader Plugin
+
+To avoid conflicts caused by multiple versions of Carbon Fields being loaded, it is recommended that you use a [Carbon Fields Loader](https://github.com/dmhendricks/carbon-fields-loader) plugin.
+
+Simply clone/download it to your plugins folder an activate.
+
+### Composer Dependency
+
+Alternatively, you may also load [Carbon Fields](https://github.com/htmlburger/carbon-fields) as a Composer dependency.
+
+1. Add `"htmlburger/carbon-fields": "^2.0.0",` to the `require` section of `composer.json`.
+2. Run `composer update`.
+3. This plugin also uses [TGMPA](http://tgmpluginactivation.com/) to show a notice when the Carbon Fields Loader is not detected. You can remove this check by commenting out the TGMPA line in `app/Plugin.php` or by modifying `app/TGMPA.php` to exclude it as a requirement.
+
 
 # Usage Examples
 
