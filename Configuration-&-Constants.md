@@ -8,6 +8,10 @@ An optional constant that defines the environment. If not set, defaults to 'prod
 
 This constant is is the the `is_production()` function in `app/Plugin.php`. This can be useful when you want different behavior in production, staging, development or other environment.
 
+```
+define( 'WP_ENV', 'development' );
+```
+
 #### `WP_ENCRYPT_KEY`
 
 The `Utils::encrypt()` and `Utils::decrypt()` helpers use the `SECURE_AUTH_KEY` in `wp-config.pgp` by default. You may specify an alternate salt by defining:
@@ -15,7 +19,16 @@ The `Utils::encrypt()` and `Utils::decrypt()` helpers use the `SECURE_AUTH_KEY` 
 ```
 define( 'WP_ENCRYPT_KEY', 'random_string' );
 ```
+
 If you need a random string, visit the [salt](https://api.wordpress.org/secret-key/1.1/salt/) page or throw an [MD5](http://md5.my-addr.com/online_random_md5_hash_generator-and-md5_random_hash.php) in there.
+
+#### `WBP_DISABLE_CACHE`
+
+Disables object caching (where available) when defined as true `true`.
+
+```
+define( 'WBP_DISABLE_CACHE', true );
+```
 
 ## plugin.json
 
