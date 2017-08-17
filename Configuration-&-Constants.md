@@ -1,5 +1,16 @@
 ## Constants
 
+### Defined by Plugin
+
+#### `VERSION`
+
+Contains the version of the plugin as defined in the header of the main plugin file and available to other files (such as `functions.php`).
+
+```
+echo \VendorName\PluginName\VERSION;
+```
+### Available to Plugin
+
 The following constants are available for you to define in `wp-config.php`:
 
 #### `WP_ENV`
