@@ -22,6 +22,14 @@ Alternatively, you may also load [Carbon Fields](https://github.com/htmlburger/c
 2. Run `composer update`.
 3. This plugin also uses [TGMPA](http://tgmpluginactivation.com/) to show a notice when the Carbon Fields Loader is not detected. You can remove this check by commenting out the TGMPA line in `app/Plugin.php` or by modifying `app/TGMPA.php` to exclude it as a requirement.
 
+# Translation
+
+Translation language files can be created automatically using [wp-pot-cli](https://github.com/rasmusbe/wp-pot-cli).
+
+1. Edit `package.json` and change the `wordpress-base-plugin` slugs to that of your plugin.
+2. Run `npm install` at the command prompt to install `wp-pot-cli`.
+3. Run the following command to create a translation file in the `languages` directory: `npm run translate`
+
 
 # Usage Examples
 
