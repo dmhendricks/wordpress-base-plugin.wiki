@@ -22,14 +22,61 @@ Alternatively, you may also load [Carbon Fields](https://github.com/htmlburger/c
 2. Run `composer update`.
 3. This plugin also uses [TGMPA](http://tgmpluginactivation.com/) to show a notice when the Carbon Fields Loader is not detected. You can remove this check by commenting out the TGMPA line in `app/Plugin.php` or by modifying `app/TGMPA.php` to exclude it as a requirement.
 
+# Getting Started
+
+Once you have cloned/downloaded the base plugin, follow these steps to make it your own.
+
+### Install Node Modules
+
+Change to the directory where the plugin is located and run the following to install NPM dependencies:
+```
+npm install
+```
+
+### Rename Files and Strings
+
+1. Edit the `package.json` file. In the `config` section, change the `slug` from "wordpress-base-plugin" to your own (if you're not sure, set it to what you intend to name the plugin directory).
+2. Change the `namespace` from "VendorName\\\\PluginName" to your own namespace.
+3. Save the file.
+
+At the command prompt, run:
+```
+npm run rename
+```
+
+This will replace the namespaces, slugs and filenames to your new strings.
+
+Finally, open `composer.json` and change the `autoload` `psr-4` namespace from "VendorName\\\\PluginName\\\\" to your own namespace, paying attention to the double backslashes. Save changes.
+
+### Install Composer Dependencies
+
+**Important:** See [Dependencies](https://github.com/dmhendricks/wordpress-base-plugin/wiki#carbon-fields) for important information about Carbon Fields. If you are not going to usae the Carbon Fields Loader, you must add Carbon Fields as a dependency to your `composer.json` file first.
+
+To install Composer dependencies, run:
+```
+composer install
+```
+
+### Other Changes
+
+Edit the following files and change the names, descriptions, versions, etc as necessary:
+
+* `composer.json`
+* `package.json`
+* `plugin.json`
+* `readme.txt`
+* The main plugin PHP file in the plugin root directory (initially `wordpress-base-plugin.php` before running the `npm run rename` command.
+
+
 # Translation
 
 Translation language files can be created automatically using [wp-pot-cli](https://github.com/rasmusbe/wp-pot-cli).
 
-1. Edit `package.json` and change the `wordpress-base-plugin` slugs to that of your plugin.
-2. Run `npm install` at the command prompt to install `wp-pot-cli`.
-3. Run the following command to create a translation file in the `languages` directory: `npm run translate`
+Assuming the you have already run `npm install`, you can run the following command to create a translation file in the `languages` directory:
 
+```
+npm run translate
+```
 
 # Usage Examples
 
