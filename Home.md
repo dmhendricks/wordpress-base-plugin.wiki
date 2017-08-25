@@ -37,7 +37,8 @@ npm install
 
 1. Edit the `package.json` file. In the `config` section, change the `slug` from "wordpress-base-plugin" to your own (if you're not sure, set it to what you intend to name the plugin directory).
 2. Change the `namespace` from "VendorName\\\\PluginName" to your own namespace.
-3. Save the file.
+3. Change the `javascript_object` from `WPBP_NS` to something unique to your plugin. 
+4. Save the file.
 
 At the command prompt, run:
 ```
@@ -66,6 +67,18 @@ Edit the following files and change the names, descriptions, versions, etc as ne
 * `plugin.json`
 * `readme.txt`
 * The main plugin PHP file in the plugin root directory (initially `wordpress-base-plugin.php` before running the `npm run rename` command.
+
+## Gulp
+
+[Gulp](https://gulpjs.com/) is used to automatic SASS & JavaScript processing. If you do not already have Gulp installed, [see here](https://github.com/ahmadawais/WPGulp#-step-3-installing-nodejs-npm-and-gulp).
+
+Assuming that you have already run `npm install`, the `gulpfile.js` will monitor changes in your SASS/JavaScript files in `./src` and compiled them into the `./assets` directory. To have Gulp watch your file changes, run the following from your plugin directory:
+
+```
+gulp
+```
+
+**Note:** It is required that you run Gulp in order to have the "Clear Cache" link from the admin bar dropdown example work. If you do not, you will receive 404 console errors that the enqueued scripts are not found.
 
 
 # Translation
