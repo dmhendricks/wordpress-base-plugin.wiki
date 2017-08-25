@@ -66,6 +66,6 @@ Define object cache settings:
 
 A list of dependencies and versions to check for. By default, this plugin checks for required minimum versions of PHP and [Carbon Fields](https://github.com/htmlburger/carbon-fields).
 
-#### `dependencies`
+#### `encrypt_method`
 
 The [cypher method](http://php.net/manual/en/function.openssl-get-cipher-methods.php) used by the `Utils::encrypt()` and `Utils::decrypt()` functions.
