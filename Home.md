@@ -2,6 +2,7 @@ Welcome to the wiki page for [wordpress-base-plugin](https://github.com/dmhendri
 
 * [Dependencies](#dependencies)
 * [Getting Started](#getting-started)
+* [Files & Paths](#files--paths)
 * [Translation](#translation)
 
 # Dependencies
