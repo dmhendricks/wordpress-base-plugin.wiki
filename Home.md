@@ -91,7 +91,7 @@ This section describes the layout of the base plugin.
 
 There are several key files that you may want to customize:
 
-* `.gitignore` - If you are publishing your plugin to GitHub and want it to be usable without special commands (or updatable via [GitHub Updater](https://github.com/afragen/github-updater)), you'll probably want to remove/comment out the "Development" section at the bottom.
+* `.gitignore` - If you are publishing your plugin to GitHub and want it to be usable without special commands (or updatable via [GitHub Updater](https://github.com/afragen/github-updater)), you'll probably want to remove/comment out the "Development" section at the bottom. You may also wish to add `.gitignore` to the list.
 * `package.json` - Before running `npm rename`, you'll want to [change the config settings](#rename-files-and-strings) to your own.
 * `composer.json` - This is where you'll want to add/remove Composer dependencies (for example, if you wish to [embed Carbon Fields](#carbon-fields) in your plugin rather than depending on an external plugin loader.
 * `gulpfile.js` - This file tells [Gulp](#gulp) how to handle tasks. You can modify paths, change CSS output style, and define the folders you wish to process in `./src/js`.
