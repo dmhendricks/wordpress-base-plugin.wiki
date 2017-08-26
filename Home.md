@@ -1,6 +1,8 @@
 Welcome to the wiki page for [wordpress-base-plugin](https://github.com/dmhendricks/wordpress-base-plugin).
 
-More documentation will be added as the plugin evolves.
+* [Dependencies](#dependencies)
+* [Getting Started](#getting-started)
+* [Translation](#translation)
 
 # Dependencies
 
@@ -79,6 +81,31 @@ gulp
 ```
 
 **Note:** It is required that you run Gulp in order to have the "Clear Cache" link from the admin bar dropdown example work. If you do not, you will receive 404 console errors that the enqueued scripts are not found.
+
+# Files & Paths
+
+This section describes the layout of the base plugin.
+
+### Root Files
+
+There are several key files that you may want to customize:
+
+* `.gitignore` - If you are publishing your plugin to GitHub and want it to be usable without special commands (or updatable via [GitHub Updater](https://github.com/afragen/github-updater)), you'll probably want to remove/comment out the "Development" section at the bottom.
+* `package.json` - Before running `npm rename`, you'll want to [change the config settings](#rename-files-and-strings) to your own.
+* `composer.json` - This is where you'll want to add/remove Composer dependencies (for example, if you wish to [embed Carbon Fields](#carbon-fields) in your plugin rather than depending on an external plugin loader.
+* `gulpfile.js` - This file tells [Gulp](#gulp) how to handle tasks. You can modify paths, change CSS output style, and define the folders you wish to process in `./src/js`.
+* `plugin.json` - Contains several global settings for the plugin. At minimum, you'll want to change the `prefix` value to something unique to your project (this is used to prefix all options added to the `wp_options` table).
+* `readme.txt` - If you're going to publish your plugin to the [wordpress.org repo](https://wordpress.org/plugins/), you'll want to modify this file appropriately.
+* `wordpress-base-plugin.php` - This is the main plugin loader file. You will want to change any settings in the header meta relavent to your plugin. If you're not interested in supporting automatic updates via [GitHub Updater](https://github.com/afragen/github-updater), you'll want to remove the "GitHub Plugin URI" line.
+
+### Directories
+
+* `app` - This directory holds the core PHP logic for your plugin.
+	* TODO: Explain app file structure
+* `assets` - Hold the compiled CSS & JS from the `./src` directory, as well as a screenshot image and an `images` directory for putting images related to your plugin. You can add other linked files/folders here as you wish.
+* `languages` - The location of the `.pot` file generated with `npm run translate`, as well as any translations you may create.
+* `src` - The source directory for custom and vendor JavaScripts and SASS. These files are processed by [Gulp](#gulp) and copied to the `./assets` folder.
+* `vendor` - This directory contains the Composer autoload files as well as dependencies that you define in `composer.json`. The contents are automatically generated with `composer install` or `composer update` and should not be modified unless you know what you're doing.
 
 
 # Translation
