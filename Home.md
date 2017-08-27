@@ -4,7 +4,7 @@ Welcome to the wiki page for [wordpress-base-plugin](https://github.com/dmhendri
 * [Getting Started](#getting-started)
 * [Files & Paths](#files--paths)
 * [Translation](#translation)
-* [Installing Dependencies](https://github.com/dmhendricks/wordpress-base-plugin/wiki/Home/_edit#installing-dependencies)
+* [Installing Dependencies](#installing-dependencies)
 
 # Carbon Fields
 
@@ -26,13 +26,13 @@ Alternatively, you may also load [Carbon Fields](https://github.com/htmlburger/c
 
 # Getting Started
 
-Once you have cloned/downloaded the base plugin, follow these steps to make it your own.
+Once you have cloned/downloaded the base plugin, follow these steps to make it your own. See [Installing Dependencies](#installing-dependencies) if you need tips on installing Node.js, Composer, Gulp & Bower.
 
 ### Install Node Modules
 
 Change to the directory where the plugin is located and run the following to install NPM dependencies:
 ```
-npm install
+$ npm install
 ```
 
 ### Rename Files and Strings
@@ -44,7 +44,7 @@ npm install
 
 At the command prompt, run:
 ```
-npm run rename
+$ npm run rename
 ```
 
 This will replace the namespaces, slugs and filenames to your new strings.
@@ -57,7 +57,13 @@ Finally, open `composer.json` and change the `autoload` `psr-4` namespace from "
 
 To install Composer dependencies, run:
 ```
-composer install
+$ composer install
+```
+
+If you want to install Carbon Fields as a [dependency](#carbon-fields) rather than via a [loader plugin](https://github.com/dmhendricks/carbon-fields-loader):
+
+```
+$ composer require htmlburger/carbon-fields
 ```
 
 ### Other Changes
@@ -70,17 +76,25 @@ Edit the following files and change the names, descriptions, versions, etc as ne
 * `readme.txt`
 * The main plugin PHP file in the plugin root directory (initially `wordpress-base-plugin.php` before running the `npm run rename` command.
 
-## Gulp
+### Gulp
 
 [Gulp](https://gulpjs.com/) is used to automatic SASS & JavaScript processing. If you do not already have Gulp installed, [see here](https://github.com/ahmadawais/WPGulp#-step-3-installing-nodejs-npm-and-gulp).
 
 Assuming that you have already run `npm install`, the `gulpfile.js` will monitor changes in your SASS/JavaScript files in `./src` and compiled them into the `./assets` directory. To have Gulp watch your file changes, run the following from your plugin directory:
 
 ```
-gulp
+$ gulp
 ```
 
 **Note:** It is required that you run Gulp in order to have the "Clear Cache" link from the admin bar dropdown example work. If you do not, you will receive 404 console errors that the enqueued scripts are not found.
+
+### Bower
+
+This step is only necessary for the "Clear Cache" Ajax example. Whether or not you choose to use Bower is up to you. Alternatively, you may put JavaScript dependencies in `src/vendor` and enqueue `assets/js/wordpress-base-plugin-vendor.js` as desired.
+
+```
+$ bower install
+```
 
 # Files & Paths
 
