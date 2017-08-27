@@ -53,7 +53,7 @@ Finally, open `composer.json` and change the `autoload` `psr-4` namespace from "
 
 ### Install Composer Dependencies
 
-**Important:** See [Dependencies](https://github.com/dmhendricks/wordpress-base-plugin/wiki#carbon-fields) for important information about Carbon Fields. If you are not going to usae the Carbon Fields Loader, you must add Carbon Fields as a dependency to your `composer.json` file first.
+**Important:** See [this](#carbon-fields) for important information about Carbon Fields. If you are not going to use the Carbon Fields Loader, you must add Carbon Fields as a dependency to your `composer.json` file first.
 
 To install Composer dependencies, run:
 ```
