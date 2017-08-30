@@ -4,7 +4,7 @@ Welcome to the main wiki page for [wordpress-base-plugin](https://github.com/dmh
 	* [Requirements](#requirements)
 	* [Carbon Fields](#carbon-fields)
 	* [Setting Initial Variables](#setting-initial-variables)
-	* [Node Packages & Renaming Strings/Files](#node-packages--renaming-strings-files)
+	* [Node Packages & Renaming Strings/Files](#node-packages--renaming-stringsfiles)
 	* [Bower](#bower)
 	* [Other Changes](#other-changes)
 	* [Installing Composer Dependencies](#installing-composer-dependencies)
