@@ -1,161 +1,148 @@
-Welcome to the wiki page for [wordpress-base-plugin](https://github.com/dmhendricks/wordpress-base-plugin).
+Welcome to the main wiki page for [wordpress-base-plugin](https://github.com/dmhendricks/wordpress-base-plugin).
 
-* [Carbon Fields](#carbon-fields)
 * [Getting Started](#getting-started)
+	* [Requirements](#requirements)
+	* [Carbon Fields](#carbon-fields)
+	* [Setting Initial Variables](#setting-initial-variables)
+	* [Node Packages & Renaming Strings/Files](#node-packages--renaming-strings-files)
+	* [Bower](#bower)
+	* [Other Changes](#other-changes)
+	* [Installing Composer Dependencies](#installing-composer-dependencies)
 * [Files & Paths](#files--paths)
-* [Translation](#translation)
-* [Installing Dependencies](#installing-dependencies)
-
-# Carbon Fields
-
-This plugin uses [Carbon Fields](https://github.com/htmlburger/carbon-fields) to handle custom fields and plugin settings. In order for it to work, you will either need to add it as a Composer dependency **_or_** install a compatible [Carbon Fields Loader](https://github.com/dmhendricks/carbon-fields-loader) plugin.
-
-### Loader Plugin
-
-To avoid conflicts caused by multiple versions of Carbon Fields being loaded, it is recommended that you use a [Carbon Fields Loader](https://github.com/dmhendricks/carbon-fields-loader) plugin.
-
-Simply clone/download it to your plugins folder an activate.
-
-### Composer Dependency
-
-Alternatively, you may also load [Carbon Fields](https://github.com/htmlburger/carbon-fields) as a Composer dependency.
-
-1. Add `"htmlburger/carbon-fields": "^2.0.0",` to the `require` section of `composer.json`.
-2. Run `composer update`.
-3. This plugin also uses [TGMPA](http://tgmpluginactivation.com/) to show a notice when the Carbon Fields Loader is not detected. You can remove this check by commenting out the TGMPA line in `app/Plugin.php` or by modifying `app/TGMPA.php` to exclude it as a requirement.
+* Other Articles
+	* [Configuration & Constants](https://github.com/dmhendricks/wordpress-base-plugin/wiki/Configuration-&-Constants)
+	* [Translation](https://github.com/dmhendricks/wordpress-base-plugin/wiki/Translation)
+	* [Packaging Your Plugin (ZIP)](https://github.com/dmhendricks/wordpress-base-plugin/wiki/Packaging-Your-Plugin-(ZIP))
 
 # Getting Started
 
-Once you have cloned/downloaded the base plugin, follow these steps to make it your own. See [Installing Dependencies](#installing-dependencies) if you need tips on installing Node.js, Composer, Gulp & Bower.
+Once you have [cloned the repository](https://github.com/dmhendricks/wordpress-base-plugin#installation), you can follow these steps to make it your own.
 
-### Install Node Modules
+### Requirements
 
-Change to the directory where the plugin is located and run the following to install NPM dependencies:
-```
-$ npm install
-```
+Before we begin, make sure your system has the following requirements:
 
-### Rename Files and Strings
+* WordPress 4.0 or higher
+* PHP 5.6 or higher
+* Carbon Fields 2.0 or higher (see the [Carbon Fields](#carbon-fields) section
+* [Composer](https://getcomposer.org/) (required)
+* [Node.js](https://nodejs.org/) & [Gulp](https://gulpjs.com/) (highly recommended)
+* [Bower](https://bower.io/) (required for the demo, but optional for your own plugin)
 
-1. Edit the `package.json` file. In the `config` section, change the `slug` from "wordpress-base-plugin" to your own (if you're not sure, set it to what you intend to name the plugin directory).
-2. Change the `namespace` from "VendorName\\\\PluginName" to your own namespace.
-3. Change the `javascript_object` from `WPBP_NS` to something unique to your plugin. 
-4. Save the file.
+**Note:** If you need tips on installing Node.js, Composer, Gulp and/or Bower, see the [Installing Dependencies](https://github.com/dmhendricks/wordpress-base-plugin/wiki/Installing-Dependencies) article.
 
-At the command prompt, run:
-```
-$ npm run rename
-```
+## Carbon Fields
 
-This will replace the namespaces, slugs and filenames to your new strings.
+This plugin uses [Carbon Fields](https://github.com/htmlburger/carbon-fields) to handle custom fields and plugin settings. In order for it to work as-is, you will need to decide if you want to include it as a Composer dependency **_or_** install a compatible [Carbon Fields Loader](https://github.com/dmhendricks/carbon-fields-loader) plugin.
 
-Finally, open `composer.json` and change the `autoload` `psr-4` namespace from "VendorName\\\\PluginName\\\\" to your own namespace, paying attention to the double backslashes. Save changes.
+### Loader Plugin
 
-### Install Composer Dependencies
+To avoid conflicts caused by multiple versions of Carbon Fields being loaded, it is recommended that you use a compatible [Carbon Fields Loader](https://github.com/dmhendricks/carbon-fields-loader) plugin.
 
-**Important:** See [this](#carbon-fields) for important information about Carbon Fields. If you are not going to use the Carbon Fields Loader, you must add Carbon Fields as a dependency to your `composer.json` file first.
+Simply clone/download it to your plugins folder an activate as you would any other plugin.
 
-To install Composer dependencies, run:
-```
-$ composer install
-```
+### Composer Dependency
 
-If you want to install Carbon Fields as a [dependency](#carbon-fields) rather than via a [loader plugin](https://github.com/dmhendricks/carbon-fields-loader):
+Alternatively, you may also load [Carbon Fields](https://github.com/htmlburger/carbon-fields) as a Composer dependency:
 
 ```
 $ composer require htmlburger/carbon-fields
 ```
 
-### Other Changes
+By default, this plugin uses [TGMPA](http://tgmpluginactivation.com/) to notice a notice when the Carbon Fields Loader is not detected. If you are loading Carbon Fields as a Composer Dependency and have no other need for TGMPA, you can delete/comment out the TGMPA lines in `app/Plugin.php`, remove the `app/TGMPA.php`, and remove the line referencing TGMPA from `composer.json`.
 
-Edit the following files and change the names, descriptions, versions, etc as necessary:
+## Setting Initial Variables
 
-* `composer.json`
-* `package.json`
-* `plugin.json`
-* `readme.txt`
-* The main plugin PHP file in the plugin root directory (initially `wordpress-base-plugin.php` before running the `npm run rename` command.
+Now, open `package.json` and modify the following variables to values that are relevantely named for your plugin.
 
-### Gulp
+* `name` - The slug for your plugin. I usually set this to match the base directory name.
+* `config`
+	* `username` - While not imparative, this will change the GitHub username paths. If you don't have a GitHub account, you can change it to whatever you like (such as your WordPress.com username).
+	* `php_namespace` - A unique PHP namespace for your plugin. This value will replace the default `VendorName\PluginName` namespace used in the examples.
+	* `WPBP_NS` - To avoid conflicts, the JavaScript examples use a unique object that contains function logic. Rename this to something that makes sense for your plugin.
 
-[Gulp](https://gulpjs.com/) is used to automatic SASS & JavaScript processing. If you do not already have Gulp installed, [see here](https://github.com/ahmadawais/WPGulp#-step-3-installing-nodejs-npm-and-gulp).
+## Node Packages & Renaming Strings/Files
 
-Assuming that you have already run `npm install`, the `gulpfile.js` will monitor changes in your SASS/JavaScript files in `./src` and compiled them into the `./assets` directory. To have Gulp watch your file changes, run the following from your plugin directory:
+To install Node & Gulp dependencies:
 
 ```
-$ gulp
+$ npm install
 ```
 
-**Note:** It is required that you run Gulp in order to have the "Clear Cache" link from the admin bar dropdown example work. If you do not, you will receive 404 console errors that the enqueued scripts are not found.
+To rename the strings that you set in the previous step, run:
 
-### Bower
+```
+$ gulp rename
+```
 
-This step is only necessary for the "Clear Cache" Ajax example. Whether or not you choose to use Bower is up to you. Alternatively, you may put JavaScript dependencies in `src/vendor` and enqueue `assets/js/wordpress-base-plugin-vendor.js` as desired.
+This will replace the namespaces, slugs and filenames to your new strings.
+
+## Bower
+
+This step is only necessary to install some script dependencies used by the examples. Whether or not you choose to use Bower is up to you. Alternatively, you may put JavaScript dependencies in `src/vendor` and enqueue `assets/js/wordpress-base-plugin-vendor.js` as desired.
 
 ```
 $ bower install
 ```
 
+## Installing Composer Dependencies
+
+Finally, run the following comppand to install PHP dependencies used by the plugin into the `vendor` directory:
+
+```
+$ composer install
+```
+
+**Tip:** In the future, if you wish to update the versions of these dependencies, run `composer update`.
+
+### Gulp
+
+The main Gulp task is used to process, minify and combine SASS (CSS) and JavaScript files. In order to try this example plugin, you will want to run it at least once:
+
+```
+$ gulp
+```
+
+**Tips:** To exit, hit `Control-C`. As you are developing your plugin and modifying SASS/JavaScript files, leave gulp running to that these files are processed in real time.
+
+
 # Files & Paths
 
-This section describes the layout of the base plugin.
+The majority of work is done in the `app` (PHP) and `src` (SASS & JavaScript, which Gulp processes and copies the results to `assets`).
 
-### Root Files
+### app
 
-There are several key files that you may want to customize:
+The plugin-specific PHP files and classes are located here.
+
+* `Core` - The main plugin class. You may rename it, break it into multiple classes, or do whatever else you want.
+* `EnqueueScripts` - This file is used to enqueue/inject CSS and JavaScripts into WordPress.
+* `Helpers` - This class holds some static functions used throughout the plugin.
+
+The other files are fairly self-explanatory. Rename, divide and refactor as desired. This is just an example.
+
+### src
+
+This folder holds SASS and JavaScript files that will eventually be process by Gulp and copied to the `assets` folder.
+
+* `js` - This holds the JavaScripts that will be combined and minified for the frontend and WP Admin, as well as a `common` folder (in this example) that contains code shared between both. There is also a `vendor` folder where you can optionally copy JavaScript snippets that will be compiled into a single file. **You may use all or none of these - they are examples.**
+* `scss` - Contains some example SASS files, which Gulp compiles into CSS.
+
+### assets
+
+* `components` - The pre-configured directory where Bower components are installed.
+* `css` - The destination of CSS files created by Gulp from files in `./src/scss`.
+* `images` - This file is empty in the example, but you can use this directory to store plugin-specific images.
+* `js` - The destination of JavaScripts processed by Gulp from files in `./src/js`.
+
+### languages
+
+If you create a [Translation](https://github.com/dmhendricks/wordpress-base-plugin/wiki/Translation) file for your plugin, the resulting `.pot` will be created here.
+
+See [Internationalize Your Plugin](https://developer.wordpress.org/plugins/internationalization/how-to-internationalize-your-plugin/) for more information.
+
+## Other Files
 
 * `.gitignore` - If you are publishing your plugin to GitHub and want it to be usable without special commands (or updatable via [GitHub Updater](https://github.com/afragen/github-updater)), you'll probably want to remove/comment out the "Development" section at the bottom. You may also wish to add `.gitignore` to the list.
-* `package.json` - Before running `npm rename`, you'll want to [change the config settings](#rename-files-and-strings) to your own.
-* `composer.json` - This is where you'll want to add/remove Composer dependencies (for example, if you wish to [embed Carbon Fields](#carbon-fields) in your plugin rather than depending on an external plugin loader.
-* `gulpfile.js` - This file tells [Gulp](#gulp) how to handle tasks. You can modify paths, change CSS output style, and define the folders you wish to process in `./src/js`.
-* `plugin.json` - Contains several global settings for the plugin. At minimum, you'll want to change the `prefix` value to something unique to your project (this is used to prefix all options added to the `wp_options` table).
+* `plugin.json` - Contains several global settings for the plugin. **At minimum**, you'll want to change the `prefix` value to something unique to your project (this is used to prefix all options added to the `wp_options` table). See [Configuration & Constants](https://github.com/dmhendricks/wordpress-base-plugin/wiki/Configuration-&-Constants#pluginjson) for more information.
 * `readme.txt` - If you're going to publish your plugin to the [wordpress.org repo](https://wordpress.org/plugins/), you'll want to modify this file appropriately.
 * `wordpress-base-plugin.php` - This is the main plugin loader file. You will want to change any settings in the header meta relavent to your plugin. If you're not interested in supporting automatic updates via [GitHub Updater](https://github.com/afragen/github-updater), you'll want to remove the "GitHub Plugin URI" line.
-
-### Directories
-
-* `app` - This directory holds the core PHP logic for your plugin.
-	* TODO: Explain app file structure
-* `assets` - Hold the compiled CSS & JS from the `./src` directory, as well as a screenshot image and an `images` directory for putting images related to your plugin. You can add other linked files/folders here as you wish.
-* `languages` - The location of the `.pot` file generated with `npm run translate`, as well as any translations you may create.
-* `src` - The source directory for custom and vendor JavaScripts and SASS. These files are processed by [Gulp](#gulp) and copied to the `./assets` folder.
-* `vendor` - This directory contains the Composer autoload files as well as dependencies that you define in `composer.json`. The contents are automatically generated with `composer install` or `composer update` and should not be modified unless you know what you're doing.
-
-
-# Translation
-
-Translation language files can be created automatically using [wp-pot-cli](https://github.com/rasmusbe/wp-pot-cli).
-
-Assuming the you have already run `npm install`, you can run the following command to create a translation file in the `languages` directory:
-
-```
-npm run translate
-```
-
-# Installing Dependencies
-
-This section is intended to provide some tips if you need help installing [Node.js](https://nodejs.org/), [Composer](https://getcomposer.org/), [Gulp](https://gulpjs.com/), and [Bower](https://bower.io/).
-
-## Windows
-
-I am not a Windows user, but this is how I would probably do it:
-
-1. Install [Chocolatey](https://chocolatey.org/):
-	* Right-click and **run PowerShell as Administrator**: Start > Run > All Programs > Accessories > Windows PowerShell > Windows PowerShell
-	* Set the PowerShell ExecutionPolicy to RemoteSigned with this command: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned`
-	* `iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))`
-1. Close PowerShell and reopen it as Administrator.
-1. Install [packages](https://chocolatey.org/packages/):
-	* `choco install openssh git nodejs.install`
-	* `choco install composer gulp-cli bower`
-
-Please feel free to [send corrections](https://github.com/dmhendricks/wordpress-base-plugin/issues).
-
-## Mac OS X
-
-1. Install [Homebrew](https://brew.sh/), then `brew update`
-1. Install Node.js: `brew install node`
-1. Install Composer: `brew install composer`
-1. Install Grunt & Bower:
-	* `sudo npm install -g grunt-cli`
-	* `sudo npm install -g bower`
