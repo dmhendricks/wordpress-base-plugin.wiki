@@ -17,6 +17,7 @@ Please feel free to [send corrections](https://github.com/dmhendricks/wordpress-
 
 ## Mac OS X
 
+1. Install Xcode: `xcode-select --install`
 1. Install [Homebrew](https://brew.sh/), then `brew update`
 1. Install Node.js: `brew install node`
 1. Install Composer:
