@@ -23,5 +23,5 @@ Please feel free to [send corrections](https://github.com/dmhendricks/wordpress-
 	* `curl -sS https://getcomposer.org/installer | php`
 	* `mv composer.phar /usr/local/bin/composer`
 1. Install Grunt & Bower:
-	* `sudo npm install -g grunt-cli`
+	* `sudo npm install -g gulp-cli`
 	* `sudo npm install -g bower`
