@@ -19,7 +19,9 @@ Please feel free to [send corrections](https://github.com/dmhendricks/wordpress-
 
 1. Install [Homebrew](https://brew.sh/), then `brew update`
 1. Install Node.js: `brew install node`
-1. Install Composer: `brew install composer`
+1. Install Composer:
+	* `curl -sS https://getcomposer.org/installer | php`
+	* `mv composer.phar /usr/local/bin/composer`
 1. Install Grunt & Bower:
 	* `sudo npm install -g grunt-cli`
 	* `sudo npm install -g bower`
