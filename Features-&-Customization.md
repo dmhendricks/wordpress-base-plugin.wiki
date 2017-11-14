@@ -2,7 +2,7 @@ I tried to include many examples in this plugin. Depending on your needs, you wo
 
 ## TGM Plugin Activation
 
-[TGM Plugin Activation](http://tgmpluginactivation.com/) (TGMPA) is a class that allows you to easily require or recommend other dependent plugins. I mainly included it to prompt the user to download the Carbon Fields Loader if CF is not included with the plugin (via Composer), but you can configure it to require/recommend other plugins as well.
+[TGM Plugin Activation](http://tgmpluginactivation.com/) (TGMPA) is a class that allows you to easily require or recommend other dependent plugins. I mainly included it to prompt the user to download the [Carbon Fields Loader](https://github.com/dmhendricks/carbon-fields-loader) if CF is _not_ included with the plugin (via Composer), but you can configure it to require/recommend other plugins as well.
 
 You can modify which plugins it requires/recommends in `app/TGMPA.php`. Documentation can be found on [Configuring TGMPA](http://tgmpluginactivation.com/configuration/) page.
 
