@@ -11,6 +11,7 @@ Welcome to the main wiki page for [wordpress-base-plugin](https://github.com/dmh
 * [Files & Paths](#files--paths)
 * Other Articles
 	* [Configuration & Constants](https://github.com/dmhendricks/wordpress-base-plugin/wiki/Configuration-&-Constants)
+	* [Features & Customization](https://github.com/dmhendricks/wordpress-base-plugin/wiki/Features-&-Customization)
 	* [Translation](https://github.com/dmhendricks/wordpress-base-plugin/wiki/Translation)
 	* [Packaging Your Plugin (ZIP)](https://github.com/dmhendricks/wordpress-base-plugin/wiki/Packaging-Your-Plugin-(ZIP))
 
