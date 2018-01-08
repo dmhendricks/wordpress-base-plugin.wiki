@@ -34,11 +34,11 @@ Before we begin, make sure your system has the following requirements:
 
 ## Carbon Fields
 
-This plugin uses [Carbon Fields](https://github.com/htmlburger/carbon-fields) to handle custom fields and plugin settings. In order for it to work as-is, you will need to decide if you want to include it as a Composer dependency **_or_** install a compatible [Carbon Fields Loader](https://github.com/dmhendricks/carbon-fields-loader) plugin.
+This plugin uses [Carbon Fields](https://carbonfields.net/) to handle custom fields and plugin settings. In order for it to work as-is, you will need to decide if you want to include it as a Composer dependency **_or_** install the [Carbon Fields](https://carbonfields.net/docs/carbon-fields-plugin-quickstart/) plugin.
 
-### Loader Plugin
+### Load as a Plugin
 
-To avoid conflicts caused by multiple versions of Carbon Fields being loaded, it is recommended that you use a compatible [Carbon Fields Loader](https://github.com/dmhendricks/carbon-fields-loader) plugin.
+To avoid conflicts caused by multiple versions of Carbon Fields being loaded, it is recommended that you install the [Carbon Fields](https://carbonfields.net/docs/carbon-fields-plugin-quickstart/) plugin.
 
 Simply clone/download it to your plugins folder an activate as you would any other plugin.
 
@@ -50,7 +50,7 @@ Alternatively, you may also load [Carbon Fields](https://github.com/htmlburger/c
 $ composer require htmlburger/carbon-fields
 ```
 
-By default, this plugin uses [TGMPA](http://tgmpluginactivation.com/) to notice a notice when the Carbon Fields Loader is not detected. If you are loading Carbon Fields as a Composer Dependency and have no other need for TGMPA, you can delete/comment out the TGMPA lines in `app/Plugin.php`, remove the `app/TGMPA.php`, and remove the line referencing TGMPA from `composer.json`.
+By default, this plugin uses [TGMPA](http://tgmpluginactivation.com/) to display a notice when the Carbon Fields plugin is not detected. If you are loading Carbon Fields as a Composer Dependency and have no other need for TGMPA, you can delete/comment out the TGMPA lines in `app/Plugin.php`, remove the `app/TGMPA.php`, and remove the line referencing TGMPA from `composer.json`.
 
 ## Setting Initial Variables
 
