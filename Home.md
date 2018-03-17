@@ -36,6 +36,8 @@ Before we begin, make sure your system has the following requirements:
 
 This plugin uses [Carbon Fields](https://carbonfields.net/) to handle custom fields and plugin settings. In order for it to work as-is, you will need to decide if you want to include it as a Composer dependency **_or_** install the [Carbon Fields](https://carbonfields.net/docs/carbon-fields-plugin-quickstart/) plugin.
 
+**NB!** In order to use the included Network/Multisite functions/examples, Carbon Fields 2.2 or higher must be installed/loaded.
+
 ### Load as a Plugin
 
 To avoid conflicts caused by multiple versions of Carbon Fields being loaded, it is recommended that you install the [Carbon Fields](https://carbonfields.net/docs/carbon-fields-plugin-quickstart/) plugin.
